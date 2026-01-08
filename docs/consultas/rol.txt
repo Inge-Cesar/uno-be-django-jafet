@@ -1,0 +1,112 @@
+### 1. OBTENER TOKEN DE AUTENTICACIÓN (LOGIN)
+# Antes de cualquier otra operación, necesitas un token JWT.
+# Este se obtiene con la mutación de login.
+# El usuario debe tener el rol 'Administrador' para las mutaciones de CRUD.
+
+mutation {
+  login(correo: "admin@ejemplo.com", contrasena: "12345678") {
+    success
+    token
+    message
+  }
+}
+
+
+### 2. CÓMO USAR EL TOKEN
+# Copia el token de la respuesta anterior.
+# En tu cliente GraphQL (como GraphiQL o Postman), ve a la sección de cabeceras HTTP (HTTP Headers).
+# Añade la siguiente cabecera, reemplazando `TU_TOKEN_AQUI` con el token que copiaste.
+
+# {
+#   "Authorization": "Bearer TU_TOKEN_AQUI"
+# }
+
+
+### 3. QUERIES (CONSULTAS) PARA ROLES
+# Estas queries requieren que estés autenticado (login_required).
+
+# 3.1. Obtener todos los roles
+query {
+  allRoles {
+    id
+    nombre
+    descripcion
+  }
+}
+
+# 3.2. Obtener un rol específico por su ID
+query {
+  rolById(id: "1") { # Reemplaza "1" con el ID del rol que buscas
+    id
+    nombre
+    descripcion
+  }
+}
+
+# 3.3. Obtener los permisos de un rol específico
+query {
+  permisosByRol(rolId: "1") { # Reemplaza "1" con el ID del rol
+    id
+    nombre
+    codigo
+    descripcion
+  }
+}
+
+
+### 4. MUTACIONES (CRUD) PARA ROLES
+# Estas mutaciones requieren que el token pertenezca a un usuario con rol 'Administrador' (admin_required).
+
+# 4.1. Crear un nuevo rol
+mutation {
+  createRol(nombre: "Editor", descripcion: "Puede editar contenido en el sistema.") {
+    success
+    message
+    rol {
+      id
+      nombre
+      descripcion
+    }
+  }
+}
+
+# 4.2. Actualizar un rol existente
+mutation {
+  updateRol(id: "2", nombre: "Editor de Contenido", descripcion: "Rol con permisos para editar y publicar.") { # Reemplaza "2" con el ID del rol a actualizar
+    success
+    message
+    rol {
+      id
+      nombre
+      descripcion
+    }
+  }
+}
+
+# 4.3. Eliminar un rol
+mutation {
+  deleteRol(id: "3") { # Reemplaza "3" con el ID del rol a eliminar
+    success
+    message
+  }
+}
+
+
+### 5. MUTACIONES PARA ASIGNAR/REVOCAR PERMISOS
+# Requieren rol de 'Administrador'.
+
+# 5.1. Asignar un permiso a un rol
+mutation {
+  assignPermisoToRol(rolId: "1", permisoId: "1") { # Reemplaza con los IDs correctos
+    success
+    message
+  }
+}
+
+# 5.2. Revocar un permiso de un rol
+mutation {
+  revokePermisoFromRol(rolId: "1", permisoId: "1") { # Reemplaza con los IDs correctos
+    success
+    message
+  }
+}

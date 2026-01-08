@@ -1,0 +1,9 @@
+Django
+graphene-django
+django-cors-headers
+python-dotenv
+psycopg2-binary
+PyJWT
+graphene-file-upload
+Pillow
+gunicorn

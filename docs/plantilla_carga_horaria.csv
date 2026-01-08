@@ -1,0 +1,9 @@
+docente_id,espacio_id,dia_semana,hora_inicio,hora_fin,materia,cantidad_personas
+5,10,0,08:00,10:00,Programación I,30
+5,10,3,08:00,10:00,Programación I,30
+7,12,1,10:00,12:00,Base de Datos I,25
+7,12,4,10:00,12:00,Base de Datos I,25
+9,15,2,14:00,16:00,Redes de Computadoras,28
+9,15,5,14:00,16:00,Redes de Computadoras,28
+11,18,0,16:00,18:00,Ingeniería de Software,32
+11,18,3,16:00,18:00,Ingeniería de Software,32
